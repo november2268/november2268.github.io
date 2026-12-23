@@ -18,13 +18,8 @@
       --bg: #901e13;
       --bg-deep: #7f180e;
       --surface-qr: #fae8f4;
-      --surface-dark: #481b15;
       --momo-magenta: #b2327c;
       --momo-magenta-hover: #992467;
-      --copy-blue: #1565c0;
-      --copy-blue-bg: #f6f7fb;
-      --success-green: #167942;
-      --success-bg: #e7f6ec;
       --text-light: #ffffff;
       --text-soft: rgba(255, 255, 255, 0.88);
       --text-muted: rgba(255, 255, 255, 0.68);
@@ -175,85 +170,6 @@
       line-height: 1.45;
     }
 
-    /* Hộp thông tin số tài khoản */
-    .account-card {
-      background-color: var(--surface-dark);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 22px;
-      padding: 20px 20px 18px;
-      box-shadow: 0 12px 26px rgba(32, 6, 3, 0.24);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .account-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .bank-label {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .bank-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.78);
-      background: rgba(255, 255, 255, 0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .account-number {
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      font-size: clamp(16px, 4.7vw, 20px);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      user-select: all;
-      -webkit-user-select: all;
-      word-break: break-all;
-    }
-
-    .btn-copy {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: none;
-      background-color: var(--copy-blue-bg);
-      color: var(--copy-blue);
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease;
-    }
-
-    .btn-copy:hover {
-      background-color: #ffffff;
-    }
-
-    .btn-copy:active {
-      transform: scale(0.98);
-    }
-
-    .btn-copy.copied {
-      background-color: var(--success-bg);
-      color: var(--success-green);
-    }
-
     .icon {
       width: 19px;
       height: 19px;
@@ -348,24 +264,6 @@
       </p>
     </section>
 
-    <!-- THÔNG TIN TÀI KHOẢN & SAO CHÉP -->
-    <section class="account-card" aria-label="Thông tin tài khoản MoMo">
-      <div class="account-meta">
-        <span class="bank-label">MOMO</span>
-        <span class="bank-badge">VietQR / Napas 247</span>
-      </div>
-
-      <div id="stkValue" class="account-number">PSP2609917500000025</div>
-
-      <button id="copyBtn" class="btn-copy" type="button">
-        <svg id="copyIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="11" height="11" rx="2" />
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-        </svg>
-        <span id="copyLabel">Sao chép STK</span>
-      </button>
-    </section>
-
     <!-- Tùy chọn thêm nút mạng xã hội sau này: bỏ dấu comment bên dưới và thay link của bạn -->
     <!--
     <section style="display:flex; gap:10px; justify-content:center;">
@@ -385,18 +283,10 @@
 
   <script>
     (function () {
-      const stk = "PSP2609917500000025";
-      const copyBtn = document.getElementById("copyBtn");
-      const copyLabel = document.getElementById("copyLabel");
-      const copyIcon = document.getElementById("copyIcon");
       const downloadBtn = document.getElementById("downloadBtn");
       const toast = document.getElementById("toast");
 
-      const copySvgPath = '<rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />';
-      const checkSvgPath = '<path d="m20 6-11 11-5-5" />';
-
       let toastTimer = null;
-      let btnTimer = null;
 
       function showToast(msg) {
         toast.textContent = msg;
@@ -406,57 +296,6 @@
           toast.classList.remove("show");
         }, 2300);
       }
-
-      function fallbackCopy(text) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-9999px";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        let ok = false;
-        try {
-          ok = document.execCommand("copy");
-        } catch (e) {
-          ok = false;
-        }
-        document.body.removeChild(ta);
-        return ok;
-      }
-
-      function onCopySuccess() {
-        copyBtn.classList.add("copied");
-        copyIcon.innerHTML = checkSvgPath;
-        copyLabel.textContent = "Đã sao chép STK";
-        showToast("Đã sao chép: " + stk);
-        clearTimeout(btnTimer);
-        btnTimer = setTimeout(() => {
-          copyBtn.classList.remove("copied");
-          copyIcon.innerHTML = copySvgPath;
-          copyLabel.textContent = "Sao chép STK";
-        }, 2200);
-      }
-
-      copyBtn.addEventListener("click", async () => {
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(stk);
-            onCopySuccess();
-            return;
-          } catch (_) {
-            // Fallback cho TikTok in-app browser
-          }
-        }
-        if (fallbackCopy(stk)) {
-          onCopySuccess();
-        } else {
-          showToast("Hãy nhấn giữ dãy số để sao chép thủ công");
-        }
-      });
 
       downloadBtn.addEventListener("click", () => {
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
