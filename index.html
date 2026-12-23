@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#901e13" />
+  <title>NOVEMBER2268 — Ủng hộ kênh</title>
+  <meta name="description" content="Cảm ơn bạn đã ủng hộ kênh NOVEMBER2268 một ly cà phê qua MoMo hoặc VietQR." />
+  <meta property="og:title" content="NOVEMBER2268 — Ủng hộ kênh" />
+  <meta property="og:description" content="Ủng hộ kênh review một ly cà phê qua mã VietQR / MoMo." />
+  <meta property="og:image" content="avatar.png" />
+  <link rel="icon" type="image/png" href="avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #901e13;
+      --bg-deep: #7f180e;
+      --surface-qr: #fae8f4;
+      --surface-dark: #481b15;
+      --momo-magenta: #b2327c;
+      --momo-magenta-hover: #992467;
+      --copy-blue: #1565c0;
+      --copy-blue-bg: #f6f7fb;
+      --success-green: #167942;
+      --success-bg: #e7f6ec;
+      --text-light: #ffffff;
+      --text-soft: rgba(255, 255, 255, 0.88);
+      --text-muted: rgba(255, 255, 255, 0.68);
+      --text-card-muted: #6c5261;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-light);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(196, 56, 38, 0.42) 0%, rgba(144, 30, 19, 0) 52%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      display: flex;
+      justify-content: center;
+      padding: max(28px, env(safe-area-inset-top)) 18px max(34px, env(safe-area-inset-bottom));
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header: Avatar + Tên kênh */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 4px 2px;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #ffb703;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: "Permanent Marker", "Nunito", sans-serif;
+      font-size: clamp(24px, 6.8vw, 31px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      word-break: break-word;
+    }
+
+    /* Lời nhắn cảm ơn */
+    .message-box {
+      padding: 2px 4px 4px;
+    }
+
+    .message-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--text-soft);
+      letter-spacing: 0.005em;
+    }
+
+    /* Thẻ mã QR MoMo */
+    .qr-card {
+      background-color: var(--surface-qr);
+      border-radius: 26px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 14px 32px rgba(38, 7, 4, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-image-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface-qr);
+      display: block;
+    }
+
+    .qr-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      -webkit-touch-callout: default;
+    }
+
+    .btn-download {
+      width: calc(100% - 16px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 18px;
+      border-radius: 15px;
+      border: none;
+      background-color: var(--momo-magenta);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(178, 50, 124, 0.26);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-download:hover {
+      background-color: var(--momo-magenta-hover);
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    .qr-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-card-muted);
+      text-align: center;
+      padding: 0 12px;
+      line-height: 1.45;
+    }
+
+    /* Hộp thông tin số tài khoản */
+    .account-card {
+      background-color: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 12px 26px rgba(32, 6, 3, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .account-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bank-label {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .bank-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .account-number {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: clamp(16px, 4.7vw, 20px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      user-select: all;
+      -webkit-user-select: all;
+      word-break: break-all;
+    }
+
+    .btn-copy {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background-color: var(--copy-blue-bg);
+      color: var(--copy-blue);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-copy:hover {
+      background-color: #ffffff;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copy.copied {
+      background-color: var(--success-bg);
+      color: var(--success-green);
+    }
+
+    .icon {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    /* Footer tối giản */
+    .footer {
+      text-align: center;
+      padding: 6px 8px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Toast thông báo */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(24, 10, 8, 0.94);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 340px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <img class="avatar" src="avatar.png" alt="Avatar kênh NOVEMBER2268" width="78" height="78" />
+      <div class="brand">
+        <h1 class="brand-name">NOVEMBER2268</h1>
+      </div>
+    </header>
+
+    <!-- LỜI NHẮN -->
+    <section class="message-box" aria-label="Lời nhắn từ kênh">
+      <p class="message-text">
+        &ldquo;Để làm ra một video review chỉn chu từ khâu chọn truyện, tóm tắt đến dựng hình và lồng tiếng mất khá nhiều thời gian. Nếu bạn thấy nội dung này hữu ích và muốn tiếp thêm động lực cho kênh ra đều các tập tiếp theo, bạn có thể ủng hộ mình một ly cà phê 🥤 qua thông tin ở link hoặc mã QR bên dưới nhé&rdquo;
+      </p>
+    </section>
+
+    <!-- THẺ MÃ QR MOMO -->
+    <section class="qr-card" aria-label="Mã QR MoMo VietQR">
+      <div class="qr-image-wrap">
+        <img class="qr-image" src="momo-qr.png" alt="Mã QR MoMo VietQR của LUAN" />
+      </div>
+
+      <a
+        id="downloadBtn"
+        class="btn-download"
+        href="momo-qr.png"
+        download="QR-MoMo-NOVEMBER2268.png"
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v12" />
+          <path d="m7 11 5 5 5-5" />
+          <path d="M5 20h14" />
+        </svg>
+        <span>Tải về</span>
+      </a>
+
+      <p class="qr-note">
+        Quét được bằng MoMo hoặc mọi app ngân hàng (VietQR / Napas 247).<br />
+        Trên điện thoại, bạn cũng có thể nhấn giữ ảnh QR để lưu.
+      </p>
+    </section>
+
+    <!-- THÔNG TIN TÀI KHOẢN & SAO CHÉP -->
+    <section class="account-card" aria-label="Thông tin tài khoản MoMo">
+      <div class="account-meta">
+        <span class="bank-label">MOMO</span>
+        <span class="bank-badge">VietQR / Napas 247</span>
+      </div>
+
+      <div id="stkValue" class="account-number">PSP2609917500000025</div>
+
+      <button id="copyBtn" class="btn-copy" type="button">
+        <svg id="copyIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span id="copyLabel">Sao chép STK</span>
+      </button>
+    </section>
+
+    <!-- Tùy chọn thêm nút mạng xã hội sau này: bỏ dấu comment bên dưới và thay link của bạn -->
+    <!--
+    <section style="display:flex; gap:10px; justify-content:center;">
+      <a href="https://www.tiktok.com/@november2268" target="_blank" rel="noopener"
+         style="flex:1; text-align:center; padding:12px; border-radius:14px; background:rgba(255,255,255,0.12); color:#fff; text-decoration:none; font-weight:700;">
+        TikTok
+      </a>
+    </section>
+    -->
+
+    <footer class="footer">
+      Cảm ơn bạn đã đồng hành cùng NOVEMBER2268 ❤️
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const stk = "PSP2609917500000025";
+      const copyBtn = document.getElementById("copyBtn");
+      const copyLabel = document.getElementById("copyLabel");
+      const copyIcon = document.getElementById("copyIcon");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const toast = document.getElementById("toast");
+
+      const copySvgPath = '<rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />';
+      const checkSvgPath = '<path d="m20 6-11 11-5-5" />';
+
+      let toastTimer = null;
+      let btnTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2300);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function onCopySuccess() {
+        copyBtn.classList.add("copied");
+        copyIcon.innerHTML = checkSvgPath;
+        copyLabel.textContent = "Đã sao chép STK";
+        showToast("Đã sao chép: " + stk);
+        clearTimeout(btnTimer);
+        btnTimer = setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyIcon.innerHTML = copySvgPath;
+          copyLabel.textContent = "Sao chép STK";
+        }, 2200);
+      }
+
+      copyBtn.addEventListener("click", async () => {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(stk);
+            onCopySuccess();
+            return;
+          } catch (_) {
+            // Fallback cho TikTok in-app browser
+          }
+        }
+        if (fallbackCopy(stk)) {
+          onCopySuccess();
+        } else {
+          showToast("Hãy nhấn giữ dãy số để sao chép thủ công");
+        }
+      });
+
+      downloadBtn.addEventListener("click", () => {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        if (isIOS) {
+          showToast("Nhấn giữ ảnh QR nếu máy không tự tải xuống");
+        } else {
+          showToast("Đang tải ảnh QR MoMo...");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
